@@ -17,7 +17,7 @@ MySQL 8, MySQL Workbench
 - Aggregation: `GROUP BY`, `COUNT`, `SUM`, `AVG`, `ROUND`
 - Conditional logic: `CASE WHEN` (age groups, member status, zero-balance flag)
 - CTEs: comparing each country with the bank-wide average
-- Window functions: `ROW_NUMBER() OVER (PARTITION BY ...)`, `SUM() OVER ()` for share of total
+- Window functions: `ROW_NUMBER() OVER (PARTITION BY ...)`, `SUM() OVER ()`, running totals and `NTILE`
 
 ## Key Findings
 
@@ -41,23 +41,27 @@ MySQL 8, MySQL Workbench
 | 4 products | 100% | Only 60 customers |
 | Inactive members | 26.9% | |
 | Active members | 14.3% | |
+| Has a balance | 24.1% | 6,383 customers |
+| Zero balance | 13.8% | 3,617 customers |
 
 **What stands out**
 1. **Germany holds 25% of customers but about 40% of all churners** (814 of 2,037). France has twice as many customers but a similar number of churners (810).
-2. **Churn rises sharply with age.** Customers aged 40-59 make up roughly 6 in 10 of all churners (about 1,290 of 2,037, calculated from the age-group results).
-3. **Churned customers are older and hold more money.** Average age is 44.8 for churned customers versus 37.4 for retained ones, and average balance is about 91,100 versus 72,700. Salary (about 101,500 vs 99,700) and credit score (645 vs 652) are close.
-4. **Two products is the safest position.** Customers with 3 or 4 products churn at very high rates, but those groups are small (326 customers combined), so treat that result with caution.
-5. **Germany's higher average balance is a data pattern, not a clue to churn.** Germany has no zero-balance accounts (0 of 2,509), while about 48% of French and Spanish customers have a zero balance. Among customers with a balance, the three countries have similar averages (about 120,000). So the balance gap by itself does not explain Germany's churn.
+2. **Germany is still the outlier after a like-for-like check.** Germany has no zero-balance accounts, while about 48% of French and Spanish customers do, and customers with a balance churn more. Comparing only customers with a balance, Germany churns at 32.4% versus 19.6% for Spain and 18.2% for France. The balance mix explains part of the gap, but not all of it.
+3. **Churn rises sharply with age.** Customers aged 40-59 make up roughly 6 in 10 of all churners (about 1,290 of 2,037, calculated from the age-group results).
+4. **Churned customers are older and hold more money.** Average age is 44.8 for churned customers versus 37.4 for retained ones, and average balance is about 91,100 versus 72,700. Salary (about 101,500 vs 99,700) and credit score (645 vs 652) are close.
+5. **Customers with a balance churn more.** They churn at 24.1% versus 13.8% for zero-balance customers, and make up about three quarters of all churners (about 1,537 of 2,037).
+6. **Two products is the safest position.** Customers with 3 or 4 products churn at very high rates, but those groups are small (326 customers combined), so treat that result with caution.
 
 ## Recommendations
-- Prioritise retention outreach for **inactive members** and customers **aged 40-59**, where churn is highest.
-- **Investigate Germany** (customer feedback, pricing, competitor offers), because its churn is about double the other countries and the zero-balance structure differs.
+- **Investigate Germany** (customer feedback, pricing, competitor offers). Its churn stays well above France and Spain even when comparing only customers with a balance.
+- Prioritise retention outreach for **inactive members**, customers **aged 40-59**, and **customers holding a balance**, since they account for most of the money leaving.
 - Test **moving single-product customers to a second product**. Two-product customers churn far less, but this is an association, and an experiment is needed to confirm it works.
 - Review why customers with 3 or 4 products leave so often, starting with a larger sample.
 
 ## Limitations
 - This is a single snapshot and observational data, so the findings show associations, not causes.
 - Several segments are small (3 and 4 products), so their rates are less reliable.
+- The Germany comparison adjusts only for having a balance, not for every other difference between countries.
 - There is no information on why customers left (complaints, fees, competitor offers).
 
 ## Project Structure
