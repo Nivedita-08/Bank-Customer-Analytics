@@ -72,6 +72,10 @@ bank-customer-analytics/
 ├── images/     # screenshots of results
 └── README.md
 ```
+## Interactive Dashboard
+[View the Tableau dashboard](https://public.tableau.com/app/profile/nivedita.gorain/viz/BankCustomerChurnDashboard_17984628176990/BankCustomerChurnAnalysis10000customers20_4overallchurn)
+
+![Dashboard](images/dashboard.png) 
 
 ## How to Run
 1. Download `Churn_Modelling.csv` from Kaggle into `data/`.
