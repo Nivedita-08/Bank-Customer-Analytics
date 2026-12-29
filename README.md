@@ -1,6 +1,11 @@
-# Bank Customer Churn Analysis (SQL)
+# Bank Customer Churn Analysis (SQL + Tableau)
 
-An SQL analysis of 10,000 bank customers to find who is leaving the bank and why, using MySQL. The queries cover segmentation, CTEs and window functions, and the findings are turned into business recommendations.
+An SQL analysis of 10,000 bank customers to find who is leaving the bank and why, using MySQL, with the findings presented in an interactive Tableau dashboard. The queries cover segmentation, CTEs and window functions, and the findings are turned into business recommendations.
+
+## Interactive Dashboard
+**[View the live Tableau dashboard](https://public.tableau.com/app/profile/nivedita.gorain/viz/BankCustomerChurnDashboard_17984628176990/BankCustomerChurnAnalysis10000customers20_4overallchurn)** (click a bar to filter the other charts)
+
+![Dashboard](images/dashboard.png)
 
 ## Business Question
 Which customers are most likely to leave the bank, and which segments should a retention team focus on first?
@@ -12,12 +17,13 @@ Which customers are most likely to leave the bank, and which segments should a r
 - **Data quality:** 10,000 unique customer IDs, no duplicates and no missing values, so no cleaning was needed.
 
 ## Tools and SQL Skills
-MySQL 8, MySQL Workbench
+MySQL 8, MySQL Workbench, Tableau Public
 
 - Aggregation: `GROUP BY`, `COUNT`, `SUM`, `AVG`, `ROUND`
 - Conditional logic: `CASE WHEN` (age groups, member status, zero-balance flag)
 - CTEs: comparing each country with the bank-wide average
 - Window functions: `ROW_NUMBER() OVER (PARTITION BY ...)`, `SUM() OVER ()`, running totals and `NTILE`
+- Dashboard: four linked charts with filter actions, cross-checked against the SQL results
 
 ## Key Findings
 
@@ -34,7 +40,7 @@ MySQL 8, MySQL Workbench
 | Age 30-39 | 10.9% | |
 | Age 40-49 | 30.8% | |
 | **Age 50-59** | **56.0%** | Highest of any age group |
-| Age 60+ | 28.0% | |
+| Age 60+ | 27.9% | |
 | 1 product | 27.7% | |
 | **2 products** | **7.6%** | Lowest churn |
 | 3 products | 82.7% | Only 266 customers |
@@ -69,19 +75,16 @@ MySQL 8, MySQL Workbench
 bank-customer-analytics/
 ├── data/       # Churn_Modelling.csv (download from Kaggle)
 ├── sql/        # analysis.sql: all queries
-├── images/     # screenshots of results
+├── images/     # dashboard screenshot
 └── README.md
 ```
-## Interactive Dashboard
-[View the Tableau dashboard](https://public.tableau.com/app/profile/nivedita.gorain/viz/BankCustomerChurnDashboard_17984628176990/BankCustomerChurnAnalysis10000customers20_4overallchurn)
-
-![Dashboard](images/dashboard.png) 
 
 ## How to Run
 1. Download `Churn_Modelling.csv` from Kaggle into `data/`.
 2. In MySQL Workbench, create the `bank_analytics` database and a `customers` table with the 14 columns, then import the CSV (Table Data Import Wizard).
 3. Run the queries in `sql/analysis.sql`.
+4. For the dashboard, open the Tableau link above (no setup needed).
 
 ## Author
 **Nivedita Gorain**
-[LinkedIn](https://www.linkedin.com/in/nivedita-gorain) | niveditagorain08@gmail.com
+[LinkedIn](https://www.linkedin.com/in/nivedita-gorain) | [Tableau Public](https://public.tableau.com/app/profile/nivedita.gorain) | niveditagorain08@gmail.com
