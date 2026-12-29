@@ -122,9 +122,38 @@ FROM customers
 GROUP BY Geography;
 
 
+SELECT Tenure,
+       SUM(Exited) AS churned_in_year,
+       SUM(SUM(Exited)) OVER (ORDER BY Tenure) AS cumulative_churned
+FROM customers
+GROUP BY Tenure
+ORDER BY Tenure;
 
 
+WITH q AS (
+    SELECT Exited, NTILE(4) OVER (ORDER BY Balance) AS balance_quartile
+    FROM customers
+)
+SELECT balance_quartile, COUNT(*) AS customers,
+       ROUND(100.0 * SUM(Exited) / COUNT(*), 2) AS churn_rate_pct
+FROM q
+GROUP BY balance_quartile
+ORDER BY balance_quartile;
+
+SELECT
+    CASE WHEN Balance = 0 THEN 'Zero balance' ELSE 'Has balance' END AS balance_group,
+    COUNT(*) AS customers,
+    ROUND(100.0 * SUM(Exited) / COUNT(*), 2) AS churn_rate_pct
+FROM customers
+GROUP BY balance_group;
 
 
-
+SELECT
+    Geography,
+    COUNT(*) AS customers,
+    ROUND(100.0 * SUM(Exited) / COUNT(*), 2) AS churn_rate_pct
+FROM customers
+WHERE Balance > 0
+GROUP BY Geography
+ORDER BY churn_rate_pct DESC;
 
